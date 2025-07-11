@@ -1,0 +1,6 @@
+# .helmignore
+.git/*
+*.md
+*.bak
+*.log
+*.DS_Store
