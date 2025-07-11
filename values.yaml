@@ -1350,10 +1350,11 @@ gitlab-runner:
     # Set secret to an arbitrary value because the runner chart renders the gitlab-runner.secret template only if it is not empty.
     # The parent/GitLab chart overrides the template to render the actual secret name.
     secret: "nonempty"
-    config: |
+ config: |
       [[runners]]
         [runners.kubernetes]
         image = "ubuntu:22.04"
+        service_account = "gitlab-ci-sa"
         {{- if .Values.global.minio.enabled }}
         [runners.cache]
           Type = "s3"
